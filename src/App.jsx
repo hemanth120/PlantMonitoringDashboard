@@ -4,6 +4,9 @@ import { io } from "socket.io-client";
 import GaugeCard from "./GaugeCard";
 import "./App.css";
 
+const SOCKET_URL = import.meta.env.VITE_SOCKET_URL;
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+
 function App() {
   const [telemetry, setTelemetry] = useState({
     temperature: null,
@@ -19,7 +22,7 @@ function App() {
 
   useEffect(() => {
     // 👇 create socket connection when component mounts
-    const socket = io("https://plantmonitering.onrender.com", {
+    const socket = io(SOCKET_URL, {
       transports: ["websocket", "polling"],
     });
 
@@ -57,7 +60,7 @@ function App() {
     setSending(true);
 
     try {
-      await fetch("https://plantmonitering.onrender.com/api/control", {
+      await fetch(`${BACKEND_URL}/api/control`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
